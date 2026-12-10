@@ -51,8 +51,10 @@ const int BUTTON_PIN = 31;
 LiquidCrystal_I2C EntryLCD1(0x27, 16, 2);
 LiquidCrystal_I2C PreRinseLCD(0x26, 16, 2);
 LiquidCrystal_I2C SoapLCD(0x25, 16, 2);
+LiquidCrystal_I2C BrushLCD(0x24, 16, 2);
 LiquidCrystal_I2C RinseLCD(0x23, 16, 2);
-LiquidCrystal_I2C WaxLCD(0x21, 16, 2);
+LiquidCrystal_I2C WaxLCD(0x22, 16, 2);
+LiquidCrystal_I2C DryLCD(0x21, 16, 2);
 
 
 // =====================================================
@@ -124,7 +126,7 @@ bool stageTimeComplete() {
 
 // Display a message on an individual LCD
 
-void displayLCD(LiquidCrystal_I2C &lcd,
+void displayLCD(LiquidCrystal_I2C& lcd,
                 const char* message) {
 
   lcd.clear();
@@ -534,8 +536,7 @@ void checkStartButton() {
 
       // Start only on a new button press while idle
 
-      if (stableButtonState == LOW &&
-          currentState == IDLE) {
+      if (stableButtonState == LOW && currentState == IDLE) {
 
         startCarWash();
       }

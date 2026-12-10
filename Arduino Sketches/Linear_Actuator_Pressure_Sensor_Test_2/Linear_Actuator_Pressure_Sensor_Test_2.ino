@@ -7,7 +7,7 @@ const int ENA = 9;
 
 // Adjustable sensor parameters
 const int neutral = 950;
-const int deadband = 10;
+const int deadband = 50;
 const int upperBound = 1020;
 const int lowerBound = 800;
 
